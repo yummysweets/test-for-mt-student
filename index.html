@@ -119,7 +119,7 @@ h1 {
   transform: translateY(-3px);
 }
 
-/* ԲԺՇԿԻ ՔԱՌԱԿՈՒՍԻ ԼՈՒՍԱՆԿԱՐ */
+/* ԲԺՇԿԻ ԼՈՒՍԱՆԿԱՐ՝ ՆԱԽԿԻՆ ԿԱՄԱՐԱՁԵՎՈՎ */
 
 .photo-area {
   text-align: center;
@@ -128,10 +128,9 @@ h1 {
 .photo-frame {
   width: 100%;
   max-width: 390px;
-  aspect-ratio: 1 / 1;
-  height: auto;
+  height: 460px;
   margin: auto;
-  border-radius: 0;
+  border-radius: 190px 190px 25px 25px;
   overflow: hidden;
   background: #dceaf0;
   border: 7px solid white;
@@ -313,7 +312,7 @@ footer {
   font-size: 12px;
 }
 
-/* ՇԱՐԺՎՈՂ ԱՆԻՄԱՑԻԱ */
+/* ԱՆԻՄԱՑԻԱՆԵՐ */
 
 .reveal {
   opacity: 0;
@@ -326,7 +325,7 @@ footer {
   transform: translateY(0);
 }
 
-/* ՀԵՌԱԽՈՍԻ ՀԱՄԱՐ */
+/* ՀԵՌԱԽՈՍԻ ՏԱՐԲԵՐԱԿ */
 
 @media(max-width:750px) {
   nav {
@@ -344,9 +343,8 @@ footer {
   }
 
   .photo-frame {
+    height: 390px;
     max-width: 320px;
-    aspect-ratio: 1 / 1;
-    height: auto;
   }
 
   .education-grid {
@@ -359,6 +357,18 @@ footer {
 
   .hero {
     padding: 60px 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 </style>
@@ -403,10 +413,12 @@ footer {
 
   <div class="photo-area reveal">
     <div class="photo-frame">
+
       <img
         src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
         alt="Տաթևիկ Մարկոսյան"
       >
+
     </div>
   </div>
 
