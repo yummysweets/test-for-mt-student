@@ -119,7 +119,7 @@ h1 {
   transform: translateY(-3px);
 }
 
-/* ԲԺՇԿԻ ԼՈՒՍԱՆԿԱՐ */
+/* ԲԺՇԿԻ ՔԱՌԱԿՈՒՍԻ ԼՈՒՍԱՆԿԱՐ */
 
 .photo-area {
   text-align: center;
@@ -128,9 +128,10 @@ h1 {
 .photo-frame {
   width: 100%;
   max-width: 390px;
-  height: 460px;
+  aspect-ratio: 1 / 1;
+  height: auto;
   margin: auto;
-  border-radius: 190px 190px 25px 25px;
+  border-radius: 0;
   overflow: hidden;
   background: #dceaf0;
   border: 7px solid white;
@@ -141,6 +142,7 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -311,6 +313,8 @@ footer {
   font-size: 12px;
 }
 
+/* ՇԱՐԺՎՈՂ ԱՆԻՄԱՑԻԱ */
+
 .reveal {
   opacity: 0;
   transform: translateY(25px);
@@ -321,6 +325,8 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ՀԵՌԱԽՈՍԻ ՀԱՄԱՐ */
 
 @media(max-width:750px) {
   nav {
@@ -338,8 +344,9 @@ footer {
   }
 
   .photo-frame {
-    height: 390px;
     max-width: 320px;
+    aspect-ratio: 1 / 1;
+    height: auto;
   }
 
   .education-grid {
@@ -396,17 +403,10 @@ footer {
 
   <div class="photo-area reveal">
     <div class="photo-frame">
-
-      <!-- ՓՈԽԻՐ ԱՅՍՏԵՂ ԼՈՒՍԱՆԿԱՐԻ ԱՆՈՒՆԸ -->
-
       <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
-  alt="Տաթևիկ Մարկոսյան"
-  style="width:100%; height:100%; object-fit:cover; display:block;"
->
+        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
         alt="Տաթևիկ Մարկոսյան"
       >
-
     </div>
   </div>
 
@@ -419,7 +419,6 @@ footer {
 <div class="container about">
 
   <div class="reveal">
-
     <span class="eyebrow">ԻՄ ՄԱՍԻՆ</span>
 
     <h2 style="font-size:32px;color:#203c4a;margin:12px 0 20px">
@@ -431,21 +430,15 @@ footer {
       Այս էջում կարող եք ծանոթանալ իմ մասնագիտական
       փորձին, կրթությանը և աշխատանքային գործունեությանը։
     </p>
-
   </div>
 
   <div class="about-box reveal">
-
     <h3>Մասնագիտական տվյալներ</h3>
 
     <p><strong>Անուն՝</strong> Տաթևիկ Մարկոսյան</p>
-
     <p><strong>Մասնագիտություն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
-
     <p><strong>Պաշտոն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
-
     <p><strong>Հեռախոս՝</strong> +374 12 345 678</p>
-
   </div>
 
 </div>
@@ -464,7 +457,6 @@ footer {
   <div class="timeline">
 
     <div class="item reveal">
-
       <div class="date">03.2022 – 02.2023</div>
 
       <h3>Դա Վինչի կլինիկա՝ «Լսողության ակադեմիա»</h3>
@@ -473,17 +465,14 @@ footer {
         Քիթ-կոկորդ-ականջաբան, մասնագիտացված
         լսապրոթեզավորման մեջ։
       </p>
-
     </div>
 
     <div class="item reveal">
-
       <div class="date">02.2023</div>
 
       <h3>Wigmore Hospital For Children</h3>
 
       <p>Մանկական քիթ-կոկորդ-ականջաբան։</p>
-
     </div>
 
   </div>
@@ -503,7 +492,6 @@ footer {
   <div class="education-grid">
 
     <div class="edu-card reveal">
-
       <span class="date">2012 – 2018</span>
 
       <h3>
@@ -511,11 +499,9 @@ footer {
       </h3>
 
       <p>Բուժական գործ։</p>
-
     </div>
 
     <div class="edu-card reveal">
-
       <span class="date">2018 – 2022</span>
 
       <h3>«Էրեբունի» բժշկական կենտրոն</h3>
@@ -523,11 +509,9 @@ footer {
       <p>
         Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։
       </p>
-
     </div>
 
     <div class="edu-card reveal">
-
       <span class="date">2022</span>
 
       <h3>«Մուրացան» Հ.Հ.</h3>
@@ -536,7 +520,6 @@ footer {
         Մանկական քիթ-կոկորդ-ականջաբանության
         կլինիկական օրդինատոր։
       </p>
-
     </div>
 
   </div>
@@ -551,9 +534,7 @@ footer {
   <h2>Կապ հաստատել</h2>
 
   <p>Տաթևիկ Մարկոսյան</p>
-
   <p>Քիթ-կոկորդ-ականջաբան</p>
-
   <p>Հեռախոս՝ +374 12 345 678</p>
 
   <a class="btn" href="tel:+37412345678">
@@ -561,8 +542,6 @@ footer {
   </a>
 
   <br>
-
-  <!-- INSTAGRAM -->
 
   <a
     class="instagram"
@@ -591,18 +570,12 @@ footer {
 </footer>
 
 <script>
-/* ԷՋԻ ՇԱՐԺՎՈՂ ԱՆԻՄԱՑԻԱՆԵՐ */
-
 const observer = new IntersectionObserver(entries => {
-
   entries.forEach(entry => {
-
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
     }
-
   });
-
 }, {threshold:0.12});
 
 document.querySelectorAll('.reveal').forEach(el => {
