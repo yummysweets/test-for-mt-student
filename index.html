@@ -4,8 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Տաթևիկ Մարկոսյան | Քիթ-կոկորդ-ականջաբան</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -13,17 +15,20 @@
   --dark: #203c4a;
   --light: #f1f7f9;
   --text: #344b56;
-  --white: #fff;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Noto Sans Armenian', sans-serif;
   color: var(--text);
-  background: #fff;
+  background: white;
   line-height: 1.8;
 }
 
@@ -31,8 +36,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255,255,255,.95);
-  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.97);
   box-shadow: 0 3px 20px rgba(30,60,75,.06);
 }
 
@@ -47,15 +51,15 @@ nav {
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
+  font-size: 21px;
+  font-weight: 600;
   color: var(--dark);
 }
 
 nav a {
   color: var(--text);
   text-decoration: none;
-  margin-left: 20px;
+  margin-left: 18px;
   font-size: 13px;
   transition: .3s;
 }
@@ -64,7 +68,7 @@ nav a:hover { color: var(--blue); }
 
 .hero {
   background: linear-gradient(120deg,#f3f8fa,#e5f0f4);
-  padding: 85px 7%;
+  padding: 80px 7%;
 }
 
 .hero-inner {
@@ -78,14 +82,14 @@ nav a:hover { color: var(--blue); }
 
 .eyebrow {
   color: var(--blue);
-  letter-spacing: 2px;
   font-size: 13px;
   font-weight: 600;
+  letter-spacing: 1px;
 }
 
 h1 {
-  font-size: clamp(34px,5vw,57px);
-  line-height: 1.3;
+  font-size: clamp(35px,5vw,57px);
+  line-height: 1.4;
   color: var(--dark);
   margin: 20px 0;
 }
@@ -94,20 +98,6 @@ h1 {
   font-size: 17px;
   color: #617782;
   margin-bottom: 28px;
-}
-
-.photo-frame {
-  height: 440px;
-  border-radius: 180px 180px 25px 25px;
-  overflow: hidden;
-  background: #dceaf0;
-  box-shadow: 0 20px 55px rgba(45,85,105,.13);
-}
-
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .btn {
@@ -125,6 +115,68 @@ h1 {
   transform: translateY(-3px);
 }
 
+/* ԲԺՇԿԻ ԼՈՒՍԱՆԿԱՐ */
+
+.photo-area { text-align: center; }
+
+.photo-frame {
+  width: 100%;
+  max-width: 390px;
+  height: 460px;
+  margin: auto;
+  border-radius: 190px 190px 25px 25px;
+  overflow: hidden;
+  background: #dceaf0;
+  border: 7px solid white;
+  box-shadow: 0 20px 55px rgba(45,85,105,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.photo-placeholder {
+  padding: 25px;
+  color: #52788a;
+  text-align: center;
+}
+
+.photo-placeholder .symbol {
+  font-size: 65px;
+  margin-bottom: 12px;
+}
+
+.photo-placeholder p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.upload-label {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 25px;
+  background: white;
+  border: 1px solid #b9d0db;
+  border-radius: 30px;
+  color: var(--dark);
+  cursor: pointer;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.upload-label:hover {
+  background: var(--blue);
+  color: white;
+}
+
+#photoUpload { display: none; }
+
 section { padding: 85px 7%; }
 
 .container {
@@ -140,7 +192,6 @@ section { padding: 85px 7%; }
 .section-title span {
   color: var(--blue);
   font-size: 13px;
-  letter-spacing: 2px;
 }
 
 .section-title h2 {
@@ -229,6 +280,8 @@ section { padding: 85px 7%; }
   margin: 8px 0;
 }
 
+/* ԿԱՊԻ ԲԱԺԻՆ */
+
 .contact {
   background: linear-gradient(120deg,#203c4a,#477c91);
   color: white;
@@ -248,9 +301,39 @@ section { padding: 85px 7%; }
   margin-top: 20px;
 }
 
+/* INSTAGRAM */
+
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 13px 25px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 40px;
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.instagram:hover {
+  background: white;
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+.instagram svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
 footer {
   text-align: center;
-  padding: 22px;
+  padding: 25px 15px;
   color: #71858e;
   font-size: 12px;
 }
@@ -268,9 +351,9 @@ footer {
 
 @media(max-width:750px) {
   nav { flex-direction: column; }
-  nav a { margin: 0 7px; font-size: 11px; }
+  nav a { margin: 0 6px; font-size: 11px; }
   .hero-inner, .about { grid-template-columns: 1fr; }
-  .photo-frame { height: 350px; max-width: 330px; margin: auto; }
+  .photo-frame { height: 390px; max-width: 320px; }
   .education-grid { grid-template-columns: 1fr; }
   section { padding: 65px 6%; }
   .hero { padding: 60px 6%; }
@@ -293,8 +376,10 @@ footer {
 </header>
 
 <main>
+
 <section class="hero">
 <div class="hero-inner">
+
   <div class="reveal">
     <span class="eyebrow">ԲԺՇԿԱԿԱՆ ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ</span>
     <h1>Տաթևիկ<br>Մարկոսյան</h1>
@@ -302,17 +387,30 @@ footer {
     <a class="btn" href="tel:+37412345678">Կապ հաստատել</a>
   </div>
 
-  <div class="photo-frame reveal">
-    <img src="doctor.jpg" alt="Տաթևիկ Մարկոսյան"
-    onerror="this.style.display='none';">
+  <div class="photo-area reveal">
+    <div class="photo-frame">
+      <div class="photo-placeholder" id="placeholder">
+        <div class="symbol">✚</div>
+        <p>Այստեղ տեղադրեք բժշկի լուսանկարը</p>
+      </div>
+      <img id="doctorImage" alt="Տաթևիկ Մարկոսյան">
+    </div>
+
+    <label class="upload-label" for="photoUpload">
+      + Ընտրել բժշկի լուսանկարը
+    </label>
+
+    <input type="file" id="photoUpload" accept="image/*">
   </div>
+
 </div>
 </section>
 
 <section id="about">
 <div class="container about">
+
   <div class="reveal">
-    <span class="eyebrow">ABOUT ME</span>
+    <span class="eyebrow">ԻՄ ՄԱՍԻՆ</span>
     <h2 style="font-size:32px;color:#203c4a;margin:12px 0 20px">
       Բարի գալուստ իմ մասնագիտական էջ
     </h2>
@@ -330,17 +428,20 @@ footer {
     <p><strong>Պաշտոն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
     <p><strong>Հեռախոս՝</strong> +374 12 345 678</p>
   </div>
+
 </div>
 </section>
 
 <section class="experience" id="experience">
 <div class="container">
+
   <div class="section-title">
-    <span>PROFESSIONAL EXPERIENCE</span>
+    <span>ԱՇԽԱՏԱՆՔԱՅԻՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</span>
     <h2>Աշխատանքային փորձ</h2>
   </div>
 
   <div class="timeline">
+
     <div class="item reveal">
       <div class="date">03.2022 – 02.2023</div>
       <h3>Դա Վինչի կլինիկա՝ «Լսողության ակադեմիա»</h3>
@@ -351,22 +452,25 @@ footer {
     </div>
 
     <div class="item reveal">
-      <div class="date">02.2023 – մինչ օրս</div>
+      <div class="date">02.2023</div>
       <h3>Wigmore Hospital For Children</h3>
       <p>Մանկական քիթ-կոկորդ-ականջաբան։</p>
     </div>
+
   </div>
 </div>
 </section>
 
 <section id="education">
 <div class="container">
+
   <div class="section-title">
-    <span>EDUCATION</span>
+    <span>ՄԱՍՆԱԳԻՏԱԿԱՆ ՊԱՏՐԱՍՏՈՒԹՅՈՒՆ</span>
     <h2>Կրթություն</h2>
   </div>
 
   <div class="education-grid">
+
     <div class="edu-card reveal">
       <span class="date">2012 – 2018</span>
       <h3>Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</h3>
@@ -384,19 +488,41 @@ footer {
       <h3>«Մուրացան» Հ.Հ.</h3>
       <p>Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։</p>
     </div>
+
   </div>
 </div>
 </section>
 
 <section class="contact" id="contact">
 <div class="container reveal">
+
   <h2>Կապ հաստատել</h2>
   <p>Տաթևիկ Մարկոսյան</p>
   <p>Քիթ-կոկորդ-ականջաբան</p>
   <p>Հեռախոս՝ +374 12 345 678</p>
+
   <a class="btn" href="tel:+37412345678">Զանգահարել</a>
+
+  <br>
+
+  <a class="instagram"
+     href="https://www.instagram.com/dr_tatev_markosyan/"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <svg viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+
+    Instagram · @dr_tatev_markosyan
+
+  </a>
+
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -404,13 +530,38 @@ footer {
 </footer>
 
 <script>
+const photoUpload = document.getElementById('photoUpload');
+const doctorImage = document.getElementById('doctorImage');
+const placeholder = document.getElementById('placeholder');
+
+photoUpload.addEventListener('change', function(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Խնդրում ենք ընտրել լուսանկար։');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    doctorImage.src = e.target.result;
+    doctorImage.style.display = 'block';
+    placeholder.style.display = 'none';
+  };
+
+  reader.readAsDataURL(file);
+});
+
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if(entry.isIntersecting) {
+    if (entry.isIntersecting) {
       entry.target.classList.add('visible');
     }
   });
-}, {threshold: 0.12});
+}, {threshold:0.12});
 
 document.querySelectorAll('.reveal').forEach(el => {
   observer.observe(el);
