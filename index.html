@@ -23,7 +23,9 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: 'Noto Sans Armenian', sans-serif;
@@ -64,7 +66,9 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover { color: var(--blue); }
+nav a:hover {
+  color: var(--blue);
+}
 
 .hero {
   background: linear-gradient(120deg,#f3f8fa,#e5f0f4);
@@ -117,7 +121,9 @@ h1 {
 
 /* ԲԺՇԿԻ ԼՈՒՍԱՆԿԱՐ */
 
-.photo-area { text-align: center; }
+.photo-area {
+  text-align: center;
+}
 
 .photo-frame {
   width: 100%;
@@ -129,55 +135,18 @@ h1 {
   background: #dceaf0;
   border: 7px solid white;
   box-shadow: 0 20px 55px rgba(45,85,105,.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: none;
+  display: block;
 }
 
-.photo-placeholder {
-  padding: 25px;
-  color: #52788a;
-  text-align: center;
+section {
+  padding: 85px 7%;
 }
-
-.photo-placeholder .symbol {
-  font-size: 65px;
-  margin-bottom: 12px;
-}
-
-.photo-placeholder p {
-  font-size: 14px;
-  margin: 0;
-}
-
-.upload-label {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 12px 25px;
-  background: white;
-  border: 1px solid #b9d0db;
-  border-radius: 30px;
-  color: var(--dark);
-  cursor: pointer;
-  font-size: 13px;
-  transition: .3s;
-}
-
-.upload-label:hover {
-  background: var(--blue);
-  color: white;
-}
-
-#photoUpload { display: none; }
-
-section { padding: 85px 7%; }
 
 .container {
   max-width: 1100px;
@@ -219,7 +188,9 @@ section { padding: 85px 7%; }
   margin-bottom: 15px;
 }
 
-.experience { background: var(--light); }
+.experience {
+  background: var(--light);
+}
 
 .timeline {
   max-width: 780px;
@@ -293,7 +264,9 @@ section { padding: 85px 7%; }
   margin-bottom: 15px;
 }
 
-.contact p { margin: 10px 0; }
+.contact p {
+  margin: 10px 0;
+}
 
 .contact .btn {
   background: white;
@@ -350,13 +323,36 @@ footer {
 }
 
 @media(max-width:750px) {
-  nav { flex-direction: column; }
-  nav a { margin: 0 6px; font-size: 11px; }
-  .hero-inner, .about { grid-template-columns: 1fr; }
-  .photo-frame { height: 390px; max-width: 320px; }
-  .education-grid { grid-template-columns: 1fr; }
-  section { padding: 65px 6%; }
-  .hero { padding: 60px 6%; }
+  nav {
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 0 6px;
+    font-size: 11px;
+  }
+
+  .hero-inner,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-frame {
+    height: 390px;
+    max-width: 320px;
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .hero {
+    padding: 60px 6%;
+  }
 }
 </style>
 </head>
@@ -366,6 +362,7 @@ footer {
 <header>
 <nav>
   <div class="logo">Տաթևիկ Մարկոսյան</div>
+
   <div>
     <a href="#about">Իմ մասին</a>
     <a href="#experience">Փորձ</a>
@@ -377,60 +374,84 @@ footer {
 
 <main>
 
+<!-- ԳԼԽԱՎՈՐ ԷՋ -->
+
 <section class="hero">
 <div class="hero-inner">
 
   <div class="reveal">
     <span class="eyebrow">ԲԺՇԿԱԿԱՆ ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ</span>
-    <h1>Տաթևիկ<br>Մարկոսյան</h1>
+
+    <h1>
+      Տաթևիկ<br>
+      Մարկոսյան
+    </h1>
+
     <p>Քիթ-կոկորդ-ականջաբան (ԼՕՌ)</p>
-    <a class="btn" href="tel:+37412345678">Կապ հաստատել</a>
+
+    <a class="btn" href="tel:+37412345678">
+      Կապ հաստատել
+    </a>
   </div>
 
   <div class="photo-area reveal">
     <div class="photo-frame">
-      <div class="photo-placeholder" id="placeholder">
-        <div class="symbol">✚</div>
-        <p>Այստեղ տեղադրեք բժշկի լուսանկարը</p>
-      </div>
-      <img id="doctorImage" alt="Տաթևիկ Մարկոսյան">
+
+      <!-- ՓՈԽԻՐ ԱՅՍՏԵՂ ԼՈՒՍԱՆԿԱՐԻ ԱՆՈՒՆԸ -->
+
+      <img
+  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
+  alt="Տաթևիկ Մարկոսյան"
+  style="width:100%; height:100%; object-fit:cover; display:block;"
+>
+        alt="Տաթևիկ Մարկոսյան"
+      >
+
     </div>
-
-    <label class="upload-label" for="photoUpload">
-      + Ընտրել բժշկի լուսանկարը
-    </label>
-
-    <input type="file" id="photoUpload" accept="image/*">
   </div>
 
 </div>
 </section>
+
+<!-- ԻՄ ՄԱՍԻՆ -->
 
 <section id="about">
 <div class="container about">
 
   <div class="reveal">
+
     <span class="eyebrow">ԻՄ ՄԱՍԻՆ</span>
+
     <h2 style="font-size:32px;color:#203c4a;margin:12px 0 20px">
       Բարի գալուստ իմ մասնագիտական էջ
     </h2>
+
     <p>
       Ես Տաթևիկ Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։
       Այս էջում կարող եք ծանոթանալ իմ մասնագիտական
       փորձին, կրթությանը և աշխատանքային գործունեությանը։
     </p>
+
   </div>
 
   <div class="about-box reveal">
+
     <h3>Մասնագիտական տվյալներ</h3>
+
     <p><strong>Անուն՝</strong> Տաթևիկ Մարկոսյան</p>
+
     <p><strong>Մասնագիտություն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
+
     <p><strong>Պաշտոն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
+
     <p><strong>Հեռախոս՝</strong> +374 12 345 678</p>
+
   </div>
 
 </div>
 </section>
+
+<!-- ԱՇԽԱՏԱՆՔԱՅԻՆ ՓՈՐՁ -->
 
 <section class="experience" id="experience">
 <div class="container">
@@ -443,23 +464,33 @@ footer {
   <div class="timeline">
 
     <div class="item reveal">
+
       <div class="date">03.2022 – 02.2023</div>
+
       <h3>Դա Վինչի կլինիկա՝ «Լսողության ակադեմիա»</h3>
+
       <p>
         Քիթ-կոկորդ-ականջաբան, մասնագիտացված
         լսապրոթեզավորման մեջ։
       </p>
+
     </div>
 
     <div class="item reveal">
+
       <div class="date">02.2023</div>
+
       <h3>Wigmore Hospital For Children</h3>
+
       <p>Մանկական քիթ-կոկորդ-ականջաբան։</p>
+
     </div>
 
   </div>
 </div>
 </section>
+
+<!-- ԿՐԹՈՒԹՅՈՒՆ -->
 
 <section id="education">
 <div class="container">
@@ -472,43 +503,73 @@ footer {
   <div class="education-grid">
 
     <div class="edu-card reveal">
+
       <span class="date">2012 – 2018</span>
-      <h3>Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</h3>
+
+      <h3>
+        Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան
+      </h3>
+
       <p>Բուժական գործ։</p>
+
     </div>
 
     <div class="edu-card reveal">
+
       <span class="date">2018 – 2022</span>
+
       <h3>«Էրեբունի» բժշկական կենտրոն</h3>
-      <p>Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։</p>
+
+      <p>
+        Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։
+      </p>
+
     </div>
 
     <div class="edu-card reveal">
+
       <span class="date">2022</span>
+
       <h3>«Մուրացան» Հ.Հ.</h3>
-      <p>Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։</p>
+
+      <p>
+        Մանկական քիթ-կոկորդ-ականջաբանության
+        կլինիկական օրդինատոր։
+      </p>
+
     </div>
 
   </div>
 </div>
 </section>
 
+<!-- ԿԱՊ -->
+
 <section class="contact" id="contact">
 <div class="container reveal">
 
   <h2>Կապ հաստատել</h2>
+
   <p>Տաթևիկ Մարկոսյան</p>
+
   <p>Քիթ-կոկորդ-ականջաբան</p>
+
   <p>Հեռախոս՝ +374 12 345 678</p>
 
-  <a class="btn" href="tel:+37412345678">Զանգահարել</a>
+  <a class="btn" href="tel:+37412345678">
+    Զանգահարել
+  </a>
 
   <br>
 
-  <a class="instagram"
-     href="https://www.instagram.com/dr_tatev_markosyan/"
-     target="_blank"
-     rel="noopener noreferrer">
+  <!-- INSTAGRAM -->
+
+  <a
+    class="instagram"
+    href="https://www.instagram.com/dr_tatev_markosyan/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
 
     <svg viewBox="0 0 24 24">
       <rect x="3" y="3" width="18" height="18" rx="5"/>
@@ -516,7 +577,7 @@ footer {
       <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
     </svg>
 
-    Instagram · @dr_tatev_markosyan
+    @dr_tatev_markosyan
 
   </a>
 
@@ -530,37 +591,18 @@ footer {
 </footer>
 
 <script>
-const photoUpload = document.getElementById('photoUpload');
-const doctorImage = document.getElementById('doctorImage');
-const placeholder = document.getElementById('placeholder');
-
-photoUpload.addEventListener('change', function(event) {
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith('image/')) {
-    alert('Խնդրում ենք ընտրել լուսանկար։');
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function(e) {
-    doctorImage.src = e.target.result;
-    doctorImage.style.display = 'block';
-    placeholder.style.display = 'none';
-  };
-
-  reader.readAsDataURL(file);
-});
+/* ԷՋԻ ՇԱՐԺՎՈՂ ԱՆԻՄԱՑԻԱՆԵՐ */
 
 const observer = new IntersectionObserver(entries => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
     }
+
   });
+
 }, {threshold:0.12});
 
 document.querySelectorAll('.reveal').forEach(el => {
