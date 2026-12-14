@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Տաթև Մարկոսյան | Քիթ-կոկորդ-ականջաբան</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +15,6 @@
   --dark: #203c4a;
   --light: #f1f7f9;
   --text: #344b56;
-  --white: #ffffff;
 }
 
 * {
@@ -87,9 +87,13 @@ nav a:hover {
 
 .nav-booking {
   background: var(--blue);
-  color: white;
+  color: white !important;
   padding: 11px 18px;
   border-radius: 30px;
+}
+
+.nav-booking:hover {
+  background: var(--dark);
 }
 
 /* BUTTONS */
@@ -170,6 +174,8 @@ nav a:hover {
   gap: 13px;
 }
 
+/* DOCTOR PHOTO */
+
 .photo-frame {
   width: 100%;
   max-width: 390px;
@@ -192,8 +198,12 @@ nav a:hover {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
 }
 
 /* GENERAL SECTIONS */
@@ -428,7 +438,7 @@ footer p {
   opacity: .8;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
 
 .reveal {
   opacity: 0;
@@ -444,6 +454,7 @@ footer p {
 /* MOBILE */
 
 @media(max-width: 800px) {
+
   .navbar {
     flex-direction: column;
     padding: 15px 0;
@@ -494,7 +505,9 @@ footer p {
 }
 
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
@@ -507,6 +520,7 @@ footer p {
 
 <header>
   <div class="container navbar">
+
     <a href="#home" class="logo">Տաթև Մարկոսյան</a>
 
     <nav>
@@ -515,6 +529,7 @@ footer p {
       <a href="#experience">Փորձ</a>
       <a href="#education">Կրթություն</a>
       <a href="#contact">Կապ</a>
+
       <a class="nav-booking"
          href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
          target="_blank"
@@ -522,6 +537,7 @@ footer p {
         Առցանց գրանցում
       </a>
     </nav>
+
   </div>
 </header>
 
@@ -530,10 +546,14 @@ footer p {
 <!-- ԳԼԽԱՎՈՐ -->
 
 <section class="hero" id="home">
+
   <div class="container hero-grid">
 
     <div class="reveal">
-      <div class="small-title">ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ</div>
+
+      <div class="small-title">
+        ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ
+      </div>
 
       <h1>Տաթև<br>Մարկոսյան</h1>
 
@@ -543,6 +563,7 @@ footer p {
       </p>
 
       <div class="hero-buttons">
+
         <a class="booking-btn"
            href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
            target="_blank"
@@ -553,24 +574,27 @@ footer p {
         <a class="booking-btn light" href="#about">
           Իմ մասին
         </a>
+
       </div>
     </div>
 
+    <!-- ՃԻՇՏ ՏԵՂԱԴՐՎԱԾ ԼՈՒՍԱՆԿԱՐ -->
+
     <div class="photo-frame reveal">
-      <<img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
-  alt="Տաթևիկ Մարկոսյան"
-  style="width:100%; height:100%; object-fit:cover; display:block;"
->
-</div>
+      <img
+        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
+        alt="Տաթև Մարկոսյան"
+      >
     </div>
 
   </div>
+
 </section>
 
 <!-- ԻՄ ՄԱՍԻՆ -->
 
 <section id="about">
+
   <div class="container">
 
     <div class="section-heading reveal">
@@ -583,6 +607,7 @@ footer p {
       <div class="about-icon">✚</div>
 
       <div class="about-text">
+
         <h3>Տաթև Մարկոսյան</h3>
 
         <p>
@@ -600,15 +625,19 @@ footer p {
         <p>
           Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։
         </p>
+
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- ԱՇԽԱՏԱՆՔԱՅԻՆ ՓՈՐՁ -->
 
 <section class="experience" id="experience">
+
   <div class="container">
 
     <div class="section-heading reveal">
@@ -619,28 +648,39 @@ footer p {
     <div class="timeline">
 
       <div class="timeline-item reveal">
+
         <div class="timeline-date">03.2022 – 02.2023</div>
+
         <h3>Դա Վինչի կլինիկա «Լսողության ակադեմիա»</h3>
+
         <p>
           Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։
         </p>
+
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-date">02.2023 – մինչ օրս</div>
+
+        <div class="timeline-date">02.2023</div>
+
         <h3>Wigmore Hospital For Children</h3>
+
         <p>
           Մանկական քիթ-կոկորդ-ականջաբան։
         </p>
+
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- ԿՐԹՈՒԹՅՈՒՆ -->
 
 <section id="education">
+
   <div class="container">
 
     <div class="section-heading reveal">
@@ -651,30 +691,51 @@ footer p {
     <div class="education-grid">
 
       <div class="education-card reveal">
+
         <div class="year">2012 – 2018</div>
-        <h3>Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</h3>
+
+        <h3>
+          Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան
+        </h3>
+
         <p>Բուժական գործ</p>
+
       </div>
 
       <div class="education-card reveal">
+
         <div class="year">2018 – 2022</div>
+
         <h3>«Էրեբունի» բժշկական կենտրոն</h3>
-        <p>Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր</p>
+
+        <p>
+          Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր
+        </p>
+
       </div>
 
       <div class="education-card reveal">
+
         <div class="year">2022</div>
+
         <h3>«Մուրացան» Հ․Հ․</h3>
-        <p>Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր</p>
+
+        <p>
+          Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր
+        </p>
+
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- ԱՌՑԱՆՑ ԳՐԱՆՑՈՒՄ -->
 
 <section class="online-booking reveal">
+
   <h2>Կարող եք գրանցվել առցանց</h2>
 
   <p>
@@ -688,75 +749,111 @@ footer p {
      rel="noopener noreferrer">
     Գրանցվել այցի ↗
   </a>
+
 </section>
 
 <!-- ԿԱՊ -->
 
 <section class="contact" id="contact">
+
   <div class="container">
 
     <div class="section-heading reveal">
+
       <span>ԿԱՊ</span>
+
       <h2>Կապ հաստատել</h2>
-      <p>Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։</p>
+
+      <p>
+        Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։
+      </p>
+
     </div>
 
     <div class="contact-grid">
 
       <div class="contact-card reveal">
+
         <div class="symbol">☎</div>
+
         <h3>Հեռախոս</h3>
-        <a href="tel:+37412345678">+374 12 345 678</a>
+
+        <a href="tel:+37412345678">
+          +374 12 345 678
+        </a>
+
       </div>
 
       <div class="contact-card reveal">
+
         <div class="symbol">◎</div>
+
         <h3>Instagram</h3>
+
         <a href="https://www.instagram.com/dr_tatev_markosyan/"
            target="_blank"
            rel="noopener noreferrer">
           @dr_tatev_markosyan
         </a>
+
       </div>
 
       <div class="contact-card reveal">
+
         <div class="symbol">✚</div>
+
         <h3>Առցանց գրանցում</h3>
+
         <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
            target="_blank"
            rel="noopener noreferrer">
           Գրանցվել այցի
         </a>
+
       </div>
 
     </div>
 
     <div class="contact-booking reveal">
+
       <a class="booking-btn"
          href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
          target="_blank"
          rel="noopener noreferrer">
         Կարող եք գրանցվել առցանց ↗
       </a>
+
     </div>
 
   </div>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <p>© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են</p>
+  <p>
+    © 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են
+  </p>
 </footer>
 
 <script>
 const observer = new IntersectionObserver((entries) => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
+
       entry.target.classList.add('visible');
+
       observer.unobserve(entry.target);
+
     }
+
   });
+
 }, {
   threshold: 0.12
 });
