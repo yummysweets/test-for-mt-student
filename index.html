@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Տաթև Մարկոսյան | Քիթ-կոկորդ-ականջաբան</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,12 +14,13 @@
   --dark: #203c4a;
   --light: #f1f7f9;
   --text: #344b56;
+  --white: #ffffff;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
@@ -30,22 +30,33 @@ html {
 body {
   font-family: 'Noto Sans Armenian', sans-serif;
   color: var(--text);
-  background: white;
-  line-height: 1.8;
+  background: #fff;
+  line-height: 1.7;
 }
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* HEADER */
 
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgba(255,255,255,.97);
-  box-shadow: 0 3px 20px rgba(30,60,75,.06);
+  z-index: 100;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 20px rgba(32,60,74,.06);
 }
 
-nav {
-  max-width: 1200px;
-  margin: auto;
-  padding: 18px 25px;
+.navbar {
+  min-height: 76px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -53,16 +64,20 @@ nav {
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 600;
   color: var(--dark);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
 nav a {
-  color: var(--text);
-  text-decoration: none;
-  margin-left: 18px;
   font-size: 13px;
+  color: var(--text);
   transition: .3s;
 }
 
@@ -70,59 +85,89 @@ nav a:hover {
   color: var(--blue);
 }
 
-.hero {
-  background: linear-gradient(120deg,#f3f8fa,#e5f0f4);
-  padding: 80px 7%;
+.nav-booking {
+  background: var(--blue);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 30px;
 }
 
-.hero-inner {
-  max-width: 1150px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* BUTTONS */
+
+.booking-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 60px;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 25px;
+  border-radius: 40px;
+  background: var(--blue);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 9px 24px rgba(71,124,145,.2);
+  transition: .3s ease;
 }
 
-.eyebrow {
+.booking-btn:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(32,60,74,.2);
+}
+
+.booking-btn.light {
+  background: white;
+  color: var(--blue);
+  border: 1px solid #dce9ee;
+  box-shadow: none;
+}
+
+.booking-btn.light:hover {
+  background: var(--light);
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg, #f1f7f9, #ffffff 70%);
+  padding: 75px 0 85px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.small-title {
   color: var(--blue);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 1px;
+  margin-bottom: 18px;
 }
 
-h1 {
-  font-size: clamp(35px,5vw,57px);
-  line-height: 1.4;
+.hero h1 {
   color: var(--dark);
-  margin: 20px 0;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.25;
+  margin-bottom: 18px;
+  font-weight: 600;
 }
 
-.hero p {
-  font-size: 17px;
-  color: #617782;
+.hero-description {
+  max-width: 520px;
+  font-size: 16px;
+  color: #627783;
   margin-bottom: 28px;
 }
 
-.btn {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  padding: 14px 27px;
-  border-radius: 40px;
-  text-decoration: none;
-  transition: .3s;
-}
-
-.btn:hover {
-  background: var(--dark);
-  transform: translateY(-3px);
-}
-
-/* ԲԺՇԿԻ ԼՈՒՍԱՆԿԱՐ */
-
-.photo-area {
-  text-align: center;
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
 }
 
 .photo-frame {
@@ -135,6 +180,7 @@ h1 {
   background: #dceaf0;
   border: 7px solid white;
   box-shadow: 0 20px 55px rgba(45,85,105,.15);
+  animation: float 5s ease-in-out infinite;
 }
 
 .photo-frame img {
@@ -145,49 +191,73 @@ h1 {
   display: block;
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* GENERAL SECTIONS */
+
 section {
-  padding: 85px 7%;
+  padding: 85px 0;
 }
 
-.container {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.section-title {
+.section-heading {
   text-align: center;
   margin-bottom: 45px;
 }
 
-.section-title span {
+.section-heading span {
   color: var(--blue);
   font-size: 13px;
+  font-weight: 600;
 }
 
-.section-title h2 {
+.section-heading h2 {
   color: var(--dark);
-  font-size: 32px;
+  font-size: 31px;
+  margin-top: 8px;
+}
+
+.section-heading p {
+  color: #71838c;
+  font-size: 14px;
   margin-top: 10px;
 }
 
-.about {
+/* ABOUT */
+
+.about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: .8fr 1.2fr;
   gap: 45px;
   align-items: center;
 }
 
-.about-box {
-  background: var(--light);
-  padding: 35px;
-  border-radius: 20px;
+.about-icon {
+  height: 280px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #e5f0f4, #f5f9fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  font-size: 75px;
 }
 
-.about-box h3 {
+.about-text h3 {
   color: var(--dark);
   font-size: 23px;
   margin-bottom: 15px;
 }
+
+.about-text p {
+  color: #637781;
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+
+/* EXPERIENCE */
 
 .experience {
   background: var(--light);
@@ -198,126 +268,172 @@ section {
   margin: auto;
 }
 
-.item {
+.timeline-item {
   position: relative;
-  border-left: 2px solid #a8c6d3;
-  padding: 0 0 35px 28px;
-  margin-left: 10px;
+  padding: 5px 0 32px 30px;
+  border-left: 2px solid #c6dce5;
 }
 
-.item:before {
+.timeline-item:last-child {
+  border-left-color: transparent;
+}
+
+.timeline-item::before {
   content: "";
   position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--blue);
-  left: -8px;
+  left: -7px;
   top: 8px;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  border-radius: 50%;
 }
 
-.date {
+.timeline-date {
   color: var(--blue);
+  font-size: 13px;
   font-weight: 700;
+}
+
+.timeline-item h3 {
+  color: var(--dark);
+  font-size: 17px;
+  margin: 7px 0;
+}
+
+.timeline-item p {
+  color: #687c86;
   font-size: 14px;
 }
 
-.item h3 {
-  color: var(--dark);
-  font-size: 18px;
-  margin: 8px 0;
-}
+/* EDUCATION */
 
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-.edu-card {
-  padding: 27px;
-  border: 1px solid #e3edf1;
+.education-card {
+  padding: 27px 23px;
+  border: 1px solid #e5edf0;
   border-radius: 18px;
-  transition: .3s;
   background: white;
+  box-shadow: 0 8px 28px rgba(32,60,74,.04);
+  transition: .3s;
 }
 
-.edu-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(40,80,100,.08);
+.education-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(32,60,74,.09);
 }
 
-.edu-card h3 {
+.education-card .year {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.education-card h3 {
   color: var(--dark);
-  margin: 8px 0;
+  font-size: 16px;
+  margin: 12px 0;
 }
 
-/* ԿԱՊԻ ԲԱԺԻՆ */
+.education-card p {
+  color: #71838c;
+  font-size: 13px;
+}
+
+/* ONLINE BOOKING */
+
+.online-booking {
+  background: linear-gradient(120deg, #294d5e, #477c91);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.online-booking h2 {
+  font-size: 29px;
+  margin-bottom: 13px;
+}
+
+.online-booking p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: rgba(255,255,255,.85);
+  font-size: 14px;
+}
+
+/* CONTACT */
 
 .contact {
-  background: linear-gradient(120deg,#203c4a,#477c91);
-  color: white;
-  text-align: center;
+  background: #f7fafb;
 }
 
-.contact h2 {
-  font-size: 32px;
-  margin-bottom: 15px;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
-.contact p {
-  margin: 10px 0;
-}
-
-.contact .btn {
+.contact-card {
   background: white;
-  color: var(--dark);
-  margin-top: 20px;
-}
-
-/* INSTAGRAM */
-
-.instagram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 25px;
-  padding: 13px 25px;
-  border: 1px solid rgba(255,255,255,.65);
-  border-radius: 40px;
-  color: white;
-  text-decoration: none;
+  border: 1px solid #e7eef1;
+  border-radius: 18px;
+  padding: 25px 18px;
+  text-align: center;
   transition: .3s;
 }
 
-.instagram:hover {
-  background: white;
-  color: var(--dark);
-  transform: translateY(-3px);
+.contact-card:hover {
+  transform: translateY(-5px);
 }
 
-.instagram svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
+.contact-card .symbol {
+  font-size: 27px;
+  margin-bottom: 10px;
 }
+
+.contact-card h3 {
+  color: var(--dark);
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.contact-card p,
+.contact-card a {
+  color: #71838c;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.contact-booking {
+  text-align: center;
+  margin-top: 35px;
+}
+
+/* FOOTER */
 
 footer {
-  text-align: center;
+  background: var(--dark);
+  color: white;
   padding: 25px 15px;
-  color: #71858e;
+  text-align: center;
   font-size: 12px;
 }
 
-/* ԱՆԻՄԱՑԻԱՆԵՐ */
+footer p {
+  opacity: .8;
+}
+
+/* ANIMATION */
 
 .reveal {
   opacity: 0;
   transform: translateY(25px);
-  transition: .8s ease;
+  transition: opacity .8s ease, transform .8s ease;
 }
 
 .reveal.visible {
@@ -325,21 +441,37 @@ footer {
   transform: translateY(0);
 }
 
-/* ՀԵՌԱԽՈՍԻ ՏԱՐԲԵՐԱԿ */
+/* MOBILE */
 
-@media(max-width:750px) {
-  nav {
+@media(max-width: 800px) {
+  .navbar {
     flex-direction: column;
+    padding: 15px 0;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
   }
 
   nav a {
-    margin: 0 6px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
-  .hero-inner,
-  .about {
+  .hero-grid,
+  .about-grid {
     grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
   }
 
   .photo-frame {
@@ -347,28 +479,25 @@ footer {
     max-width: 320px;
   }
 
-  .education-grid {
+  .education-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
   section {
-    padding: 65px 6%;
+    padding: 65px 0;
   }
 
-  .hero {
-    padding: 60px 6%;
+  .section-heading h2 {
+    font-size: 26px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -377,221 +506,258 @@ footer {
 <body>
 
 <header>
-<nav>
-  <div class="logo">Տաթև Մարկոսյան</div>
+  <div class="container navbar">
+    <a href="#home" class="logo">Տաթև Մարկոսյան</a>
 
-  <div>
-    <a href="#about">Իմ մասին</a>
-    <a href="#experience">Փորձ</a>
-    <a href="#education">Կրթություն</a>
-    <a href="#contact">Կապ</a>
+    <nav>
+      <a href="#home">Գլխավոր</a>
+      <a href="#about">Իմ մասին</a>
+      <a href="#experience">Փորձ</a>
+      <a href="#education">Կրթություն</a>
+      <a href="#contact">Կապ</a>
+      <a class="nav-booking"
+         href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+         target="_blank"
+         rel="noopener noreferrer">
+        Առցանց գրանցում
+      </a>
+    </nav>
   </div>
-</nav>
 </header>
 
 <main>
 
-<!-- ԳԼԽԱՎՈՐ ԷՋ -->
+<!-- ԳԼԽԱՎՈՐ -->
 
-<section class="hero">
-<div class="hero-inner">
+<section class="hero" id="home">
+  <div class="container hero-grid">
 
-  <div class="reveal">
-    <span class="eyebrow"></span>
+    <div class="reveal">
+      <div class="small-title">ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ</div>
 
-    <h1>
-      Տաթև<br>
-      Մարկոսյան
-    </h1>
+      <h1>Տաթև<br>Մարկոսյան</h1>
 
-    <p>Քիթ-կոկորդ-ականջաբան (ԼՕՌ)</p>
+      <p class="hero-description">
+        Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի
+        առողջության պահպանման և բուժման հարցերում։
+      </p>
 
-    <a class="btn" href="tel:+37412345678">
-      Կապ հաստատել
-    </a>
-  </div>
+      <div class="hero-buttons">
+        <a class="booking-btn"
+           href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+           target="_blank"
+           rel="noopener noreferrer">
+          Գրանցվել առցանց ↗
+        </a>
 
-  <div class="photo-area reveal">
-    <div class="photo-frame">
-
-      <img
-        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
-        alt="Տաթև Մարկոսյան"
-      >
-
+        <a class="booking-btn light" href="#about">
+          Իմ մասին
+        </a>
+      </div>
     </div>
-  </div>
 
-</div>
+    <div class="photo-frame reveal">
+      <img src="doctor.jpg" alt="Տաթև Մարկոսյան">
+    </div>
+
+  </div>
 </section>
 
 <!-- ԻՄ ՄԱՍԻՆ -->
 
 <section id="about">
-<div class="container about">
+  <div class="container">
 
-  <div class="reveal">
-    <span class="eyebrow">ԻՄ ՄԱՍԻՆ</span>
+    <div class="section-heading reveal">
+      <span>ԻՄ ՄԱՍԻՆ</span>
+      <h2>Բժշկություն՝ հոգատարությամբ</h2>
+    </div>
 
-    <h2 style="font-size:32px;color:#203c4a;margin:12px 0 20px">
-      Բարի գալուստ իմ մասնագիտական էջ
-    </h2>
+    <div class="about-grid reveal">
 
-    <p>
-      Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։
-      Այս էջում կարող եք ծանոթանալ իմ մասնագիտական
-      փորձին, կրթությանը և աշխատանքային գործունեությանը։
-    </p>
+      <div class="about-icon">✚</div>
+
+      <div class="about-text">
+        <h3>Տաթև Մարկոսյան</h3>
+
+        <p>
+          Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։
+          Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի
+          նկատմամբ անհատական և հոգատար մոտեցումը։
+        </p>
+
+        <p>
+          Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն,
+          ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝
+          հիմնված ժամանակակից բժշկական գիտելիքների վրա։
+        </p>
+
+        <p>
+          Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։
+        </p>
+      </div>
+
+    </div>
   </div>
-
-  <div class="about-box reveal">
-    <h3>Մասնագիտական տվյալներ</h3>
-
-    <p><strong>Անուն՝</strong> Տաթև Մարկոսյան</p>
-    <p><strong>Մասնագիտություն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
-    <p><strong>Պաշտոն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
-    <p><strong>Հեռախոս՝</strong> +374 12 345 678</p>
-  </div>
-
-</div>
 </section>
 
 <!-- ԱՇԽԱՏԱՆՔԱՅԻՆ ՓՈՐՁ -->
 
 <section class="experience" id="experience">
-<div class="container">
+  <div class="container">
 
-  <div class="section-title">
-    <span>ԱՇԽԱՏԱՆՔԱՅԻՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆ</span>
-    <h2>Աշխատանքային փորձ</h2>
-  </div>
-
-  <div class="timeline">
-
-    <div class="item reveal">
-      <div class="date">03.2022 – 02.2023</div>
-
-      <h3>Դա Վինչի կլինիկա՝ «Լսողության ակադեմիա»</h3>
-
-      <p>
-        Քիթ-կոկորդ-ականջաբան, մասնագիտացված
-        լսապրոթեզավորման մեջ։
-      </p>
+    <div class="section-heading reveal">
+      <span>ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ</span>
+      <h2>Աշխատանքային փորձ</h2>
     </div>
 
-    <div class="item reveal">
-      <div class="date">02.2023</div>
+    <div class="timeline">
 
-      <h3>Wigmore Hospital For Children</h3>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">03.2022 – 02.2023</div>
+        <h3>Դա Վինչի կլինիկա «Լսողության ակադեմիա»</h3>
+        <p>
+          Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։
+        </p>
+      </div>
 
-      <p>Մանկական քիթ-կոկորդ-ականջաբան։</p>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">02.2023 – մինչ օրս</div>
+        <h3>Wigmore Hospital For Children</h3>
+        <p>
+          Մանկական քիթ-կոկորդ-ականջաբան։
+        </p>
+      </div>
+
     </div>
-
   </div>
-</div>
 </section>
 
 <!-- ԿՐԹՈՒԹՅՈՒՆ -->
 
 <section id="education">
-<div class="container">
+  <div class="container">
 
-  <div class="section-title">
-    <span>ՄԱՍՆԱԳԻՏԱԿԱՆ ՊԱՏՐԱՍՏՈՒԹՅՈՒՆ</span>
-    <h2>Կրթություն</h2>
+    <div class="section-heading reveal">
+      <span>ԿՐԹՈՒԹՅՈՒՆ</span>
+      <h2>Կրթություն և մասնագիտացում</h2>
+    </div>
+
+    <div class="education-grid">
+
+      <div class="education-card reveal">
+        <div class="year">2012 – 2018</div>
+        <h3>Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</h3>
+        <p>Բուժական գործ</p>
+      </div>
+
+      <div class="education-card reveal">
+        <div class="year">2018 – 2022</div>
+        <h3>«Էրեբունի» բժշկական կենտրոն</h3>
+        <p>Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր</p>
+      </div>
+
+      <div class="education-card reveal">
+        <div class="year">2022</div>
+        <h3>«Մուրացան» Հ․Հ․</h3>
+        <p>Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր</p>
+      </div>
+
+    </div>
   </div>
+</section>
 
-  <div class="education-grid">
+<!-- ԱՌՑԱՆՑ ԳՐԱՆՑՈՒՄ -->
 
-    <div class="edu-card reveal">
-      <span class="date">2012 – 2018</span>
+<section class="online-booking reveal">
+  <h2>Կարող եք գրանցվել առցանց</h2>
 
-      <h3>
-        Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան
-      </h3>
+  <p>
+    Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։
+    Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։
+  </p>
 
-      <p>Բուժական գործ։</p>
-    </div>
-
-    <div class="edu-card reveal">
-      <span class="date">2018 – 2022</span>
-
-      <h3>«Էրեբունի» բժշկական կենտրոն</h3>
-
-      <p>
-        Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։
-      </p>
-    </div>
-
-    <div class="edu-card reveal">
-      <span class="date">2022</span>
-
-      <h3>«Մուրացան» Հ.Հ.</h3>
-
-      <p>
-        Մանկական քիթ-կոկորդ-ականջաբանության
-        կլինիկական օրդինատոր։
-      </p>
-    </div>
-
-  </div>
-</div>
+  <a class="booking-btn light"
+     href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+     target="_blank"
+     rel="noopener noreferrer">
+    Գրանցվել այցի ↗
+  </a>
 </section>
 
 <!-- ԿԱՊ -->
 
 <section class="contact" id="contact">
-<div class="container reveal">
+  <div class="container">
 
-  <h2>Կապ հաստատել</h2>
+    <div class="section-heading reveal">
+      <span>ԿԱՊ</span>
+      <h2>Կապ հաստատել</h2>
+      <p>Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։</p>
+    </div>
 
-  <p>Տաթև Մարկոսյան</p>
-  <p>Քիթ-կոկորդ-ականջաբան</p>
-  <p>Հեռախոս՝ +374 12 345 678</p>
+    <div class="contact-grid">
 
-  <a class="btn" href="tel:+37412345678">
-    Զանգահարել
-  </a>
+      <div class="contact-card reveal">
+        <div class="symbol">☎</div>
+        <h3>Հեռախոս</h3>
+        <a href="tel:+37412345678">+374 12 345 678</a>
+      </div>
 
-  <br>
+      <div class="contact-card reveal">
+        <div class="symbol">◎</div>
+        <h3>Instagram</h3>
+        <a href="https://www.instagram.com/dr_tatev_markosyan/"
+           target="_blank"
+           rel="noopener noreferrer">
+          @dr_tatev_markosyan
+        </a>
+      </div>
 
-  <a
-    class="instagram"
-    href="https://www.instagram.com/dr_tatev_markosyan/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+      <div class="contact-card reveal">
+        <div class="symbol">✚</div>
+        <h3>Առցանց գրանցում</h3>
+        <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+           target="_blank"
+           rel="noopener noreferrer">
+          Գրանցվել այցի
+        </a>
+      </div>
 
-    <svg viewBox="0 0 24 24">
-      <rect x="3" y="3" width="18" height="18" rx="5"/>
-      <circle cx="12" cy="12" r="4"/>
-      <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
-    </svg>
+    </div>
 
-    @dr_tatev_markosyan
+    <div class="contact-booking reveal">
+      <a class="booking-btn"
+         href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&amp;kind=paid&amp;service=cmg8yd964001plwecdcqzixt1&amp;doctor=cmgaify7s001blwv1t4fatobu"
+         target="_blank"
+         rel="noopener noreferrer">
+        Կարող եք գրանցվել առցանց ↗
+      </a>
+    </div>
 
-  </a>
-
-</div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են։
+  <p>© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են</p>
 </footer>
 
 <script>
-const observer = new IntersectionObserver(entries => {
+const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
     }
   });
-}, {threshold:0.12});
+}, {
+  threshold: 0.12
+});
 
-document.querySelectorAll('.reveal').forEach(el => {
-  observer.observe(el);
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
 });
 </script>
 
