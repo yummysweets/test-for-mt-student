@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -165,7 +164,7 @@ nav a:hover { color: var(--blue); }
   gap: 13px;
 }
 
-/* ԳԼԽԱՎՈՐ ՆԿԱՐ — ՀԻՆ ԼՈՒՍԱՆԿԱՐ */
+/* MAIN PHOTO */
 
 .photo-frame {
   width: 100%;
@@ -228,8 +227,6 @@ section { padding: 85px 0; }
   gap: 45px;
   align-items: center;
 }
-
-/* ԿԵՆՍԱԳՐՈՒԹՅԱՆ ՆԿԱՐ — ՆՈՐ ԼՈՒՍԱՆԿԱՐ */
 
 .about-photo {
   width: 100%;
@@ -439,6 +436,49 @@ footer p { opacity: .8; }
   transform: translateY(0);
 }
 
+/* LANGUAGE SWITCHER */
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.language-switcher select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #d8e5ea;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--dark);
+  padding: 10px 30px 10px 14px;
+  font: 600 12px 'Noto Sans Armenian', sans-serif;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23477c91' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  transition: .25s ease;
+}
+
+.language-switcher select:hover,
+.language-switcher select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(71,124,145,.10);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* MOBILE */
 
 @media(max-width: 800px) {
@@ -454,6 +494,11 @@ footer p { opacity: .8; }
   }
 
   nav a { font-size: 12px; }
+
+  .language-switcher select {
+    padding: 9px 27px 9px 12px;
+    font-size: 11px;
+  }
 
   .hero-grid,
   .about-grid {
@@ -519,6 +564,15 @@ footer p { opacity: .8; }
          target="_blank" rel="noopener noreferrer">
         Առցանց գրանցում
       </a>
+
+      <div class="language-switcher">
+        <label for="siteLanguage" class="visually-hidden">Language</label>
+        <select id="siteLanguage" aria-label="Choose language">
+          <option value="hy">Հայերեն</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
     </nav>
   </div>
 </header>
@@ -551,8 +605,6 @@ footer p { opacity: .8; }
       </div>
     </div>
 
-    <!-- ԳԼԽԱՎՈՐ ՆԿԱՐԸ՝ ՀԻՆ ՆԿԱՐԸ -->
-
     <div class="photo-frame reveal">
       <img
         src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/954742666_1889283545426229_4626315789129627478_n.jpg?v=1797274614"
@@ -574,8 +626,6 @@ footer p { opacity: .8; }
     </div>
 
     <div class="about-grid reveal">
-
-      <!-- ՆՈՐ ՆԿԱՐԸ՝ ԿԵՆՍԱԳՐՈՒԹՅԱՆ ԲԱԺՆՈՒՄ -->
 
       <div class="about-photo">
         <img
@@ -750,6 +800,214 @@ footer p { opacity: .8; }
 </footer>
 
 <script>
+/* LANGUAGE SWITCHER: Armenian, Russian, English */
+
+const translations = {
+  hy: {
+    "Գլխավոր": "Գլխավոր",
+    "Իմ մասին": "Իմ մասին",
+    "Փորձ": "Փորձ",
+    "Կրթություն": "Կրթություն",
+    "Կապ": "Կապ",
+    "Առցանց գրանցում": "Առցանց գրանցում",
+    "ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ": "ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ",
+    "Տաթև": "Տաթև",
+    "Մարկոսյան": "Մարկոսյան",
+    "Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի առողջության պահպանման և բուժման հարցերում։": "Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի առողջության պահպանման և բուժման հարցերում։",
+    "Գրանցվել առցանց ↗": "Գրանցվել առցանց ↗",
+    "Բժշկություն՝ հոգատարությամբ": "Բժշկություն՝ հոգատարությամբ",
+    "Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։ Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի նկատմամբ անհատական և հոգատար մոտեցումը։": "Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։ Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի նկատմամբ անհատական և հոգատար մոտեցումը։",
+    "Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն, ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝ հիմնված ժամանակակից բժշկական գիտելիքների վրա։": "Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն, ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝ հիմնված ժամանակակից բժշկական գիտելիքների վրա։",
+    "Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։": "Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։",
+    "ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ": "ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ",
+    "Աշխատանքային փորձ": "Աշխատանքային փորձ",
+    "Դա Վինչի կլինիկա «Լսողության ակադեմիա»": "Դա Վինչի կլինիկա «Լսողության ակադեմիա»",
+    "Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։": "Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։",
+    "Մանկական քիթ-կոկորդ-ականջաբան։": "Մանկական քիթ-կոկորդ-ականջաբան։",
+    "Կրթություն և մասնագիտացում": "Կրթություն և մասնագիտացում",
+    "Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան": "Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան",
+    "Բուժական գործ": "Բուժական գործ",
+    "«Էրեբունի» բժշկական կենտրոն": "«Էրեբունի» բժշկական կենտրոն",
+    "Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր": "Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր",
+    "«Մուրացան» Հ․Հ․": "«Մուրացան» Հ․Հ․",
+    "Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր": "Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր",
+    "Կարող եք գրանցվել առցանց": "Կարող եք գրանցվել առցանց",
+    "Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։ Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։": "Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։ Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։",
+    "Գրանցվել այցի ↗": "Գրանցվել այցի ↗",
+    "Կապ հաստատել": "Կապ հաստատել",
+    "Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։": "Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։",
+    "Հեռախոս": "Հեռախոս",
+    "Instagram": "Instagram",
+    "Գրանցվել այցի": "Գրանցվել այցի",
+    "Կարող եք գրանցվել առցանց ↗": "Կարող եք գրանցվել առցանց ↗",
+    "© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են": "© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են"
+  },
+
+  ru: {
+    "Տաթև Մարկոսյան": "Татев Маркосян",
+    "ԻՄ ՄԱՍԻՆ": "ОБО МНЕ",
+    "ԿՐԹՈՒԹՅՈՒՆ": "ОБРАЗОВАНИЕ",
+    "ԿԱՊ": "КОНТАКТЫ",
+    "Գլխավոր": "Главная",
+    "Իմ մասին": "Обо мне",
+    "Փորձ": "Опыт",
+    "Կրթություն": "Образование",
+    "Կապ": "Контакты",
+    "Առցանց գրանցում": "Онлайн-запись",
+    "ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ": "ОТОРИНОЛАРИНГОЛОГ · ЛОР",
+    "Տաթև": "Татев",
+    "Մարկոսյան": "Маркосян",
+    "Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի առողջության պահպանման և բուժման հարցերում։": "Профессиональный и внимательный подход к сохранению и лечению здоровья уха, горла и носа.",
+    "Գրանցվել առցանց ↗": "Записаться онлайн ↗",
+    "Բժշկություն՝ հոգատարությամբ": "Медицина с заботой",
+    "Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։ Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի նկատմամբ անհատական և հոգատար մոտեցումը։": "Я Татев Маркосян, врач-оториноларинголог. В своей работе я уделяю особое внимание индивидуальному и внимательному подходу к каждому пациенту.",
+    "Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն, ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝ հիմնված ժամանակակից բժշկական գիտելիքների վրա։": "Моя цель — обеспечить профессиональную консультацию, точную оценку состояния и подобрать подход к лечению на основе современных медицинских знаний.",
+    "Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։": "Работаю как со взрослыми, так и с детьми.",
+    "ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ": "ПРОФЕССИОНАЛЬНЫЙ ПУТЬ",
+    "Աշխատանքային փորձ": "Опыт работы",
+    "Դա Վինչի կլինիկա «Լսողության ակադեմիա»": "Клиника «Да Винчи», «Академия слуха»",
+    "Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։": "Врач-оториноларинголог, специализация — слухопротезирование.",
+    "Մանկական քիթ-կոկորդ-ականջաբան։": "Детский врач-оториноларинголог.",
+    "Կրթություն և մասնագիտացում": "Образование и специализация",
+    "Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան": "Ереванский государственный медицинский университет имени Мхитара Гераци",
+    "Բուժական գործ": "Лечебное дело",
+    "«Էրեբունի» բժշկական կենտրոն": "Медицинский центр «Эребуни»",
+    "Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր": "Клиническая ординатура по оториноларингологии",
+    "«Մուրացան» Հ․Հ․": "Медицинский комплекс «Мурацан»",
+    "Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր": "Клиническая ординатура по детской оториноларингологии",
+    "Կարող եք գրանցվել առցանց": "Вы можете записаться онлайн",
+    "Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։ Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։": "Чтобы записаться на приём, нажмите кнопку ниже. Вы перейдёте на страницу онлайн-записи Wigmore.",
+    "Գրանցվել այցի ↗": "Записаться на приём ↗",
+    "Կապ հաստատել": "Связаться",
+    "Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։": "По вопросам и для связи воспользуйтесь указанными ниже контактными данными.",
+    "Հեռախոս": "Телефон",
+    "Instagram": "Instagram",
+    "Գրանցվել այցի": "Записаться на приём",
+    "Կարող եք գրանցվել առցանց ↗": "Записаться онлайн ↗",
+    "© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են": "© 2026 Татев Маркосян · Все права защищены"
+  },
+
+  en: {
+    "Տաթև Մարկոսյան": "Tatev Markosyan",
+    "ԻՄ ՄԱՍԻՆ": "ABOUT ME",
+    "ԿՐԹՈՒԹՅՈՒՆ": "EDUCATION",
+    "ԿԱՊ": "CONTACT",
+    "Գլխավոր": "Home",
+    "Իմ մասին": "About",
+    "Փորձ": "Experience",
+    "Կրթություն": "Education",
+    "Կապ": "Contact",
+    "Առցանց գրանցում": "Online booking",
+    "ՔԻԹ-ԿՈԿՈՐԴ-ԱԿԱՆՋԱԲԱՆ · ԼՕՌ": "OTORHINOLARYNGOLOGIST · ENT",
+    "Տաթև": "Tatev",
+    "Մարկոսյան": "Markosyan",
+    "Մասնագիտական և հոգատար մոտեցում քիթ-կոկորդ-ականջի առողջության պահպանման և բուժման հարցերում։": "Professional and compassionate care for the health and treatment of the ear, nose and throat.",
+    "Գրանցվել առցանց ↗": "Book online ↗",
+    "Բժշկություն՝ հոգատարությամբ": "Medicine with care",
+    "Ես Տաթև Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։ Իմ աշխատանքում կարևորում եմ յուրաքանչյուր պացիենտի նկատմամբ անհատական և հոգատար մոտեցումը։": "I am Tatev Markosyan, an otorhinolaryngologist. I value an individual and caring approach to every patient.",
+    "Իմ նպատակն է ապահովել մասնագիտական խորհրդատվություն, ճշգրիտ գնահատում և բուժման համապատասխան մոտեցում՝ հիմնված ժամանակակից բժշկական գիտելիքների վրա։": "My goal is to provide professional consultations, accurate assessments and an appropriate treatment approach based on current medical knowledge.",
+    "Աշխատում եմ ինչպես մեծահասակների, այնպես էլ երեխաների հետ։": "I work with both adults and children.",
+    "ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ": "PROFESSIONAL JOURNEY",
+    "Աշխատանքային փորձ": "Work Experience",
+    "Դա Վինչի կլինիկա «Լսողության ակադեմիա»": "Da Vinci Clinic, “Hearing Academy”",
+    "Քիթ-կոկորդ-ականջաբան, մասնագիտացված լսապրոթեզավորման մեջ։": "Otorhinolaryngologist, specializing in hearing-aid fitting.",
+    "Մանկական քիթ-կոկորդ-ականջաբան։": "Pediatric otorhinolaryngologist.",
+    "Կրթություն և մասնագիտացում": "Education & Specialization",
+    "Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան": "Yerevan State Medical University after Mkhitar Heratsi",
+    "Բուժական գործ": "General Medicine",
+    "«Էրեբունի» բժշկական կենտրոն": "Erebuni Medical Center",
+    "Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր": "Clinical Residency in Otorhinolaryngology",
+    "«Մուրացան» Հ․Հ․": "Muratsan Medical Complex",
+    "Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր": "Clinical Residency in Pediatric Otorhinolaryngology",
+    "Կարող եք գրանցվել առցանց": "Book an Appointment Online",
+    "Այցի համար գրանցվելու նպատակով սեղմեք ստորև նշված կոճակը։ Դուք կտեղափոխվեք Wigmore-ի առցանց գրանցման էջ։": "To book an appointment, click the button below. You will be redirected to Wigmore’s online booking page.",
+    "Գրանցվել այցի ↗": "Book an appointment ↗",
+    "Կապ հաստատել": "Get in Touch",
+    "Հարցերի և կապի համար կարող եք օգտվել ստորև նշված տվյալներից։": "For questions or enquiries, please use the contact details below.",
+    "Հեռախոս": "Phone",
+    "Instagram": "Instagram",
+    "Գրանցվել այցի": "Book an appointment",
+    "Կարող եք գրանցվել առցանց ↗": "Book online ↗",
+    "© 2026 Տաթև Մարկոսյան · Բոլոր իրավունքները պաշտպանված են": "© 2026 Tatev Markosyan · All rights reserved"
+  }
+};
+
+const languageSelect = document.getElementById('siteLanguage');
+const originalTextNodes = [];
+
+const walker = document.createTreeWalker(
+  document.body,
+  NodeFilter.SHOW_TEXT,
+  {
+    acceptNode(node) {
+      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if (node.parentElement.closest('script, style, select, option')) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  }
+);
+
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+
+  originalTextNodes.push({
+    node,
+    original: node.nodeValue,
+    key: node.nodeValue.replace(/\s+/g, ' ').trim()
+  });
+}
+
+function setLanguage(language) {
+  const dictionary = translations[language] || translations.hy;
+
+  originalTextNodes.forEach(item => {
+    const translated = dictionary[item.key];
+
+    if (translated !== undefined) {
+      const leading = item.original.match(/^\s*/)[0];
+      const trailing = item.original.match(/\s*$/)[0];
+
+      item.node.nodeValue = leading + translated + trailing;
+    } else {
+      item.node.nodeValue = item.original;
+    }
+  });
+
+  document.documentElement.lang = language;
+
+  document.title = language === 'ru'
+    ? 'Татев Маркосян | Оториноларинголог'
+    : language === 'en'
+      ? 'Tatev Markosyan | ENT Specialist'
+      : 'Տաթև Մարկոսյան | Քիթ-կոկորդ-ականջաբան';
+
+  languageSelect.value = language;
+
+  try {
+    localStorage.setItem('tatevSiteLanguage', language);
+  } catch (error) {}
+}
+
+let savedLanguage = 'hy';
+
+try {
+  const storedLanguage = localStorage.getItem('tatevSiteLanguage');
+
+  if (['hy', 'ru', 'en'].includes(storedLanguage)) {
+    savedLanguage = storedLanguage;
+  }
+} catch (error) {}
+
+languageSelect.addEventListener('change', event => {
+  setLanguage(event.target.value);
+});
+
+setLanguage(savedLanguage);
+
+/* SCROLL REVEAL ANIMATION */
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
